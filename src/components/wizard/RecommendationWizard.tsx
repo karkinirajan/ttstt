@@ -22,7 +22,7 @@ const steps: Array<{
 }> = [
     {
         id: 1,
-        question: "What are you building?",
+        question: "What Are You Building?",
         options: [
             { value: "voice-agent", label: "Voice Agent / Assistant", desc: "Real-time, conversational, low latency" },
             { value: "content-creation", label: "Content Creation", desc: "Podcasts, audiobooks, videos" },
@@ -33,7 +33,7 @@ const steps: Array<{
     },
     {
         id: 2,
-        question: "What is your top priority?",
+        question: "What Is Your Top Priority?",
         options: [
             { value: "quality", label: "Max Quality", desc: "Only the best sounding / most accurate matters" },
             { value: "speed", label: "Max Speed", desc: "Lowest possible latency is critical" },

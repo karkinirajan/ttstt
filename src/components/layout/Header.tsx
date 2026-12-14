@@ -8,10 +8,10 @@ import { useState, useEffect, useRef } from "react";
 import { BrandIcon } from "@/components/icons/BrandIcon";
 
 const navigation = [
-    { name: "Leaderboard",  href: "/#leaderboard" },
-    { name: "Compare",      href: "/#compare" },
-    { name: "Calculator",   href: "/#calculator" },
-    { name: "Find My Stack", href: "/#quiz" },
+    { name: "Leaderboard",  href: "/leaderboard" },
+    { name: "Compare",      href: "/compare" },
+    { name: "Calculator",   href: "/calculator" },
+    { name: "Find My Stack", href: "/find-my-stack" },
     { name: "Playground", href: "/playground" },
 ];
 
@@ -94,7 +94,7 @@ export function Header() {
                     {/* CTA + mobile toggle */}
                     <div className="flex items-center gap-3">
                         <Link
-                            href="/#quiz"
+                            href="/find-my-stack"
                             className="hidden md:inline-flex items-center rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                         >
                             Get Started
@@ -139,7 +139,7 @@ export function Header() {
                     ))}
                     <div className="pt-2 mt-1 border-t border-white/5">
                         <Link
-                            href="/#quiz"
+                            href="/find-my-stack"
                             onClick={() => setMobileMenuOpen(false)}
                             className="block rounded-lg bg-primary px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-primary/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                         >

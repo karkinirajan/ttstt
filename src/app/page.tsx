@@ -143,11 +143,11 @@ export default function Home() {
 
           <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.05] mb-6">
             <span className="bg-clip-text text-transparent bg-gradient-to-br from-foreground via-foreground to-foreground/40">
-              The independent voice AI
+              The Independent Voice AI
             </span>
             <br />
             <span className="bg-clip-text text-transparent bg-gradient-to-r from-primary to-violet-400">
-              intelligence radar.
+              Intelligence Radar.
             </span>
           </h1>
 
@@ -208,6 +208,7 @@ export default function Home() {
             icon={BarChart3}
             title="Market Leaders at a Glance"
             description="Quality, speed, features, and price efficiency across all active providers — sorted by composite value score."
+            action={<Link href="/leaderboard" className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary/80">Full page view <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" /></Link>}
           />
           <Leaderboard />
         </div>
@@ -226,6 +227,7 @@ export default function Home() {
             icon={Wand2}
             title="Find Your Perfect Stack"
             description={`Answer 3 questions to get a personalised recommendation rooted in ${RESEARCH_LABEL} benchmarks.`}
+            action={<Link href="/find-my-stack" className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary/80">Full page view <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" /></Link>}
           />
           <RecommendationWizard />
         </div>

@@ -5,6 +5,7 @@ const models: Record<string, string[]> = {
   deepgram: ["nova-3", "nova-2", "enhanced", "base"],
   assemblyai: ["universal-2", "universal-3-5-pro"],
   elevenlabs: ["scribe_v2"],
+  "oruk-fourier-2b": ["oruk-fourier-2b"],
 };
 const limit = 4 * 1024 * 1024;
 
@@ -37,11 +38,15 @@ export async function POST(request: Request) {
     const file = form.get("file");
     if (!(file instanceof File) || !file.size) return fail("Choose an audio or video file.");
     if (file.size > limit) return fail("File exceeds the 4 MB limit.", 413);
-    if (provider === "openai") {
+    if (provider === "openai" || provider === "oruk-fourier-2b") {
       const body = new FormData();
       body.set("file", file); body.set("model", model);
-      if (language) body.set("language", language);
-      const data = await providerJson(await fetch("https://api.openai.com/v1/audio/transcriptions", { method: "POST", headers: { Authorization: `Bearer ${key}` }, body, cache: "no-store" }));
+      if (provider === "oruk-fourier-2b") {
+        if (language && language.toLowerCase() !== "en") return fail("Fourier 2B supports English only.");
+        body.set("language", "en");
+      } else if (language) body.set("language", language);
+      const url = provider === "openai" ? "https://api.openai.com/v1/audio/transcriptions" : "https://speech-api.oruk.ai/v1/audio/transcriptions";
+      const data = await providerJson(await fetch(url, { method: "POST", headers: { Authorization: `Bearer ${key}` }, body, cache: "no-store" }));
       return NextResponse.json({ status: "completed", text: data.text }, { headers: { "Cache-Control": "no-store" } });
     }
     if (provider === "elevenlabs") {
