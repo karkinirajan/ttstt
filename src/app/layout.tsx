@@ -3,6 +3,7 @@ import { Outfit, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { RESEARCH_LABEL } from "@/data/research";
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
     template: "%s | VoiceTech 2026",
   },
   description:
-    "The independent comparison platform for TTS & STT AI voice providers. Real benchmarks, transparent pricing, and guided recommendations for ElevenLabs, Deepgram, OpenAI, Cartesia, Azure, Google, AssemblyAI, Mistral Voxtral, Inworld AI, and 20+ providers. Updated July 2026.",
+    `The independent comparison platform for TTS & STT AI voice providers. Real benchmarks, transparent pricing, and guided recommendations for ElevenLabs, Deepgram, OpenAI, Cartesia, Azure, Google, AssemblyAI, Mistral Voxtral, Inworld AI, and 20+ providers. Updated ${RESEARCH_LABEL}.`,
   keywords: [
     "TTS", "STT", "text to speech", "speech to text", "voice AI",
     "ElevenLabs", "Deepgram", "OpenAI TTS", "Whisper", "Cartesia",
@@ -59,7 +60,7 @@ export const metadata: Metadata = {
     siteName: "VoiceTech 2026",
     title: "VoiceTech 2026 | TTS & STT Intelligence Radar",
     description:
-      "Independent comparison of 20+ TTS & STT providers. Real benchmarks, transparent pricing. Updated July 2026 with Alibaba Qwen-Audio-3.0-TTS-Plus, Gemini 3.1 Flash TTS, AssemblyAI Sync API, and open-source models.",
+      `Independent comparison of 20+ TTS & STT providers. Real benchmarks, transparent pricing. Updated ${RESEARCH_LABEL}.`,
   },
   twitter: {
     card: "summary",
@@ -67,7 +68,7 @@ export const metadata: Metadata = {
     creator: "@kneeraazon",
     title: "VoiceTech 2026 | TTS & STT Intelligence Radar",
     description:
-      "Independent comparison of 20+ TTS & STT providers. Real benchmarks, transparent pricing. Updated July 2026.",
+      `Independent comparison of 20+ TTS & STT providers. Real benchmarks, transparent pricing. Updated ${RESEARCH_LABEL}.`,
   },
   robots: {
     index: true,

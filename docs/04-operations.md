@@ -19,6 +19,9 @@ at `ttstt.vercel.app`). **No environment variable is needed.**
 
 ## Updating the data
 
+A scheduled research pass runs weekly; its procedure is [05-weekly-research.md](05-weekly-research.md). The site's
+"Updated …" dates all come from `LAST_RESEARCHED` in `src/data/research.ts`, which also holds the market-update cards.
+
 Edit `src/data/providers.ts`. `npm test` checks the shape (unique id, `https:` links, non-negative prices, benchmark scores from 1 to 5,
 a price tier or a note for every active provider). Two rules to remember:
 

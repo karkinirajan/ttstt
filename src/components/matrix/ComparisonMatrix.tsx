@@ -4,6 +4,7 @@ import { useState, useId } from "react";
 import { providers, Provider } from "@/data/providers";
 import { Check, Info } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { researchDateLabel } from "@/data/research";
 
 const TOOLTIPS: Record<string, string> = {
     WER: "Word Error Rate — lower is better. Measures the % of words incorrectly transcribed.",
@@ -353,7 +354,7 @@ export function ComparisonMatrix() {
 
             <p className="mt-4 text-xs text-muted-foreground text-center">
                 Data sourced from Artificial Analysis Speech Arena, HuggingFace Open ASR Leaderboard, and official provider documentation.
-                All prices approximate as of July 2026. Benchmark scores may vary by use case.
+                All prices approximate as of {researchDateLabel()}. Benchmark scores may vary by use case.
             </p>
         </div>
     );

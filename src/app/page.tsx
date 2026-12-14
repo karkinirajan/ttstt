@@ -3,6 +3,7 @@ import { RecommendationWizard } from "@/components/wizard/RecommendationWizard";
 import { ComparisonMatrix } from "@/components/matrix/ComparisonMatrix";
 import { TCOCalculator } from "@/components/calculator/TCOCalculator";
 import Link from "next/link";
+import { BADGE_CLASSES, HEADLINE_CHANGES, RESEARCH_LABEL, marketUpdates } from "@/data/research";
 import {
   ArrowRight,
   ExternalLink,
@@ -62,47 +63,6 @@ function SectionHeader({
     </div>
   );
 }
-
-// ─── Market updates data ──────────────────────────────────────────────────────
-
-const marketUpdates = [
-  {
-    badge: "NEW",
-    badgeClass: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
-    title: "Alibaba tops the leaderboard",
-    body: "Qwen-Audio-3.0-TTS-Plus takes #1 on the Artificial Analysis Speech Arena, ahead of Speechify Simba and Gemini 3.1 Flash TTS.",
-  },
-  {
-    badge: "NEW",
-    badgeClass: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
-    title: "AssemblyAI Sync API (Jul 14)",
-    body: "One HTTP POST returns a finished Universal-3.5 Pro transcript in ~134ms median — no polling or WebSocket.",
-  },
-  {
-    badge: "NEW",
-    badgeClass: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20",
-    title: "Gemini 3.1 Flash TTS (Apr 15)",
-    body: "Natural-language style control via 200+ audio tags, 70+ languages, SynthID watermarking on every output.",
-  },
-  {
-    badge: "MILESTONE",
-    badgeClass: "text-blue-400 bg-blue-500/10 border-blue-500/20",
-    title: "Deepgram — $1.3B",
-    body: "$130M Series C (Jan 13) funds the OfOne acquisition; Flux Multilingual (Apr 29) adds sub-300ms turn detection.",
-  },
-  {
-    badge: "OPEN SOURCE",
-    badgeClass: "text-purple-400 bg-purple-500/10 border-purple-500/20",
-    title: "Chatterbox beats ElevenLabs",
-    body: "Chatterbox-Turbo (MIT) preferred by 65.3% of evaluators vs. ElevenLabs' 24.5% in blind tests.",
-  },
-  {
-    badge: "SHUTDOWN",
-    badgeClass: "text-red-400 bg-red-500/10 border-red-500/20",
-    title: "PlayHT — Discontinued",
-    body: "Terminated Dec 31, 2025 after Meta acquisition; domain no longer resolves. Migrate to ElevenLabs or Chatterbox.",
-  },
-];
 
 const useCases = [
   {
@@ -178,7 +138,7 @@ export default function Home() {
       <section className="relative px-6 lg:px-8 py-20 sm:py-28 lg:py-32 overflow-hidden">
         <div className="mx-auto max-w-4xl text-center relative z-10">
           <div className="inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-semibold tracking-wide text-primary mb-8">
-            Updated July 2026 &mdash; Alibaba tops the board · AssemblyAI Sync API · Gemini 3.1 Flash TTS
+            Updated {RESEARCH_LABEL} &mdash; {HEADLINE_CHANGES}
           </div>
 
           <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.05] mb-6">
@@ -194,7 +154,7 @@ export default function Home() {
           <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             Real benchmarks. Transparent pricing. Guided recommendations.
             <br className="hidden sm:block" />
-            20+ TTS &amp; STT providers, updated for July 2026.
+            20+ TTS &amp; STT providers, updated for {RESEARCH_LABEL}.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
@@ -265,7 +225,7 @@ export default function Home() {
             eyebrow="Recommendation Engine"
             icon={Wand2}
             title="Find Your Perfect Stack"
-            description="Answer 3 questions to get a personalised recommendation rooted in July 2026 benchmarks."
+            description={`Answer 3 questions to get a personalised recommendation rooted in ${RESEARCH_LABEL} benchmarks.`}
           />
           <RecommendationWizard />
         </div>
@@ -280,18 +240,18 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
           <SectionHeader
             headingId="updates-heading"
-            eyebrow="Market Updates — July 2026"
+            eyebrow={`Market Updates — ${RESEARCH_LABEL}`}
             icon={Newspaper}
             title="What Changed This Quarter"
             description="A new leaderboard leader, a sub-150ms transcript API, and open-source models still beating commercial leaders."
           />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {marketUpdates.map(({ badge, badgeClass, title, body }) => (
+            {marketUpdates.map(({ badge, title, body }) => (
               <article
                 key={title}
                 className="glass-card rounded-xl p-5 flex flex-col gap-3 hover:border-white/10 transition-colors"
               >
-                <span className={`self-start text-[10px] font-bold px-2 py-0.5 rounded-full border ${badgeClass}`}>
+                <span className={`self-start text-[10px] font-bold px-2 py-0.5 rounded-full border ${BADGE_CLASSES[badge]}`}>
                   {badge}
                 </span>
                 <h3 className="font-semibold text-foreground text-[13px] leading-snug">{title}</h3>

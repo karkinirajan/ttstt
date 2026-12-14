@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { ComparisonMatrix } from "@/components/matrix/ComparisonMatrix";
+import { RESEARCH_LABEL } from "@/data/research";
 
 export const metadata: Metadata = {
     title: "Compare TTS & STT Providers",
     description:
-        "Full comparison matrix for 20+ voice AI providers — benchmarks, pricing, ELO scores, WER, features, and compliance certifications. Updated July 2026.",
+        `Full comparison matrix for 20+ voice AI providers — benchmarks, pricing, ELO scores, WER, features, and compliance certifications. Updated ${RESEARCH_LABEL}.`,
     openGraph: {
         title: "Compare TTS & STT Providers | VoiceTech 2026",
         description:
@@ -32,7 +33,7 @@ export default function ComparePage() {
                 <p className="text-muted-foreground max-w-2xl">
                     Benchmarks, pricing models, ELO scores, word error rates, feature sets,
                     and compliance certifications across every active TTS &amp; STT provider.
-                    Updated July 2026.
+                    Updated {RESEARCH_LABEL}.
                 </p>
             </header>
 
