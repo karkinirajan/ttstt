@@ -3,7 +3,8 @@ import { NextResponse } from "next/server";
 const models: Record<string, string[]> = {
   openai: ["gpt-4o-mini-transcribe", "gpt-4o-transcribe", "whisper-1"],
   deepgram: ["nova-3", "nova-2", "enhanced", "base"],
-  assemblyai: ["universal-2"],
+  assemblyai: ["universal-2", "universal-3-5-pro"],
+  elevenlabs: ["scribe_v2"],
 };
 const limit = 4 * 1024 * 1024;
 
@@ -43,6 +44,13 @@ export async function POST(request: Request) {
       const data = await providerJson(await fetch("https://api.openai.com/v1/audio/transcriptions", { method: "POST", headers: { Authorization: `Bearer ${key}` }, body, cache: "no-store" }));
       return NextResponse.json({ status: "completed", text: data.text }, { headers: { "Cache-Control": "no-store" } });
     }
+    if (provider === "elevenlabs") {
+      const body = new FormData();
+      body.set("file", file); body.set("model_id", model); body.set("diarize", "true");
+      if (language) body.set("language_code", language);
+      const data = await providerJson(await fetch("https://api.elevenlabs.io/v1/speech-to-text", { method: "POST", headers: { "xi-api-key": key }, body, cache: "no-store" }));
+      return NextResponse.json({ status: "completed", text: data.text }, { headers: { "Cache-Control": "no-store" } });
+    }
     if (provider === "deepgram") {
       const params = new URLSearchParams({ model, smart_format: "true", diarize: "true", utterances: "true" });
       if (language) params.set("language", language);
@@ -52,7 +60,8 @@ export async function POST(request: Request) {
     const upload = await providerJson(await fetch("https://api.assemblyai.com/v2/upload", { method: "POST", headers: { authorization: key, "content-type": "application/octet-stream" }, body: await file.arrayBuffer(), cache: "no-store" }));
     const data = await providerJson(await fetch("https://api.assemblyai.com/v2/transcript", { method: "POST", headers: { authorization: key, "content-type": "application/json" }, body: JSON.stringify({ audio_url: upload.upload_url, speech_models: [model], speaker_labels: true, ...(language ? { language_code: language } : { language_detection: true }) }), cache: "no-store" }));
     return NextResponse.json({ status: data.status, id: data.id }, { headers: { "Cache-Control": "no-store" } });
-  } catch {
-    return fail("The request could not be completed. Check your connection and try again.", 502);
+  } catch (error) {
+    const message = error instanceof Error && /^Provider returned HTTP \d+\./.test(error.message) ? error.message : "The request could not be completed. Check your connection and try again.";
+    return fail(message, 502);
   }
 }
