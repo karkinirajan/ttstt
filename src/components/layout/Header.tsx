@@ -12,6 +12,7 @@ const navigation = [
     { name: "Compare",      href: "/#compare" },
     { name: "Calculator",   href: "/#calculator" },
     { name: "Find My Stack", href: "/#quiz" },
+    { name: "Playground", href: "/playground" },
 ];
 
 export function Header() {
