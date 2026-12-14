@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local agent tooling artifacts
+.claude/runtime/
+.claude-designlog-hooks.log
