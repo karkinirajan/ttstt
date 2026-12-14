@@ -50,7 +50,12 @@ needs a `char` tier and a `min`/`sec` tier). New providers get `isNew: true` and
 
 ## Delivering
 
-- Branch `research/YYYY-MM-DD` from the latest `main`. One commit: `data: weekly research pass YYYY-MM-DD`.
-- Open a pull request to `main`. Body: a table of every change (provider, field, old → new, source URL), the
-  providers that could not be verified, and anything that needs a human call.
-- If nothing changed, still open the PR with only the `LAST_RESEARCHED` bump and say "no changes found".
+The owner chose direct pushes to `main` (decided 2026-12-14); Vercel deploys `main` on push.
+
+- Work on the latest `main`. Git author: `karkinirajan <kneeraazon@gmail.com>`.
+- Run `npm ci && npm run check && npm run build`. If either fails, **do not push to main**: push the work to
+  `research/YYYY-MM-DD` instead and report the failure.
+- One commit: `data: weekly research pass YYYY-MM-DD`. Its body is the change log: one line per change
+  (provider, field, old → new, source URL), then the providers that could not be verified, then anything that needs
+  a human call. Push to `main`; if rejected because main moved, `git pull --rebase` once and retry.
+- If nothing changed, still commit the `LAST_RESEARCHED` bump with "no changes found" in the body.
